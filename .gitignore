@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.env
+rag/data/raw/
+rag/data/clean/
+rag/data/chunks/
+rag/data/embeddings/
+rag/data/models/
+rag/data/reports/*.json
+.DS_Store

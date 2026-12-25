@@ -1,0 +1,20 @@
+# Everything: ingestion, corpus embedding, pgvector, rerank, evaluation, ONNX build. Pulls torch.
+pyyaml>=6.0
+pydantic>=2.6
+requests>=2.31
+datasets>=2.18,<5
+openpyxl>=3.1
+tiktoken>=0.6
+numpy>=1.26
+psycopg[binary,pool]>=3.1
+pgvector>=0.3
+# Pulls torch. BAAI/bge-m3 (query/chunk embeddings) and BAAI/bge-reranker-v2-m3 (optional rerank).
+sentence-transformers>=3.0,<6
+# transformers 5.x needs tokenizers>=0.23.1, which clashes with the pin below.
+transformers>=4.51,<5
+huggingface-hub<1
+# ONNX int8 query encoder (RAG_ENCODER=onnx-int8). `onnx` is only needed to BUILD the artifact (python -m rag.cli encoder build-onnx).
+# A server that only serves queries installs rag/requirements-serve.txt instead of this file.
+onnxruntime==1.23.2
+tokenizers==0.22.2
+onnx>=1.16
